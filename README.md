@@ -37,4 +37,4 @@ kpackagetool6 -t Plasma/Applet --install releases/minimal-music-player-v1.0.0.zi
 
 ## License
 
-[MIT](LICENSE)
+[GNU](LICENSE)
