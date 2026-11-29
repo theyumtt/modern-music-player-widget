@@ -13,21 +13,12 @@ Minimalist MPRIS2 media player widget for KDE Plasma 6. Supports panel and deskt
 
 ## Install
 
-```bash
-chmod +x install.sh
-./install.sh
-```
+Download from the [KDE Store](https://store.kde.org/p/2355380/) or search **Minimal Music Player** in Plasma's **Add or Manage Widgets → Get New Widgets**.
 
-Or install directly from the release archive:
+Or install the downloaded archive via terminal:
 
 ```bash
-kpackagetool6 -t Plasma/Applet --install releases/minimal-music-player-v1.0.0.zip
-```
-
-## Uninstall
-
-```bash
-./install.sh --uninstall
+kpackagetool6 -t Plasma/Applet --install minimal-music-player-v1.0.0.zip
 ```
 
 ## Requirements
@@ -37,4 +28,4 @@ kpackagetool6 -t Plasma/Applet --install releases/minimal-music-player-v1.0.0.zi
 
 ## License
 
-[GNU General Public License v3.0](LICENSE)
+[MIT](LICENSE)
