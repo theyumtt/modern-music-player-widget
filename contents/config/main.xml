@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name=""/>
+
+    <group name="General">
+        <entry name="showPanelAlbumArt" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="panelTextMode" type="Int">
+            <default>0</default>
+        </entry>
+        <entry name="panelControlsMode" type="Int">
+            <default>0</default>
+        </entry>
+        <entry name="panelMaxWidth" type="Int">
+            <default>220</default>
+        </entry>
+        <entry name="scrollLongText" type="Bool">
+            <default>false</default>
+        </entry>
+        <entry name="wheelAction" type="Int">
+            <default>0</default>
+        </entry>
+        <entry name="hideWhenIdle" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="ignoredPlayers" type="String">
+            <default></default>
+        </entry>
+    </group>
+
+    <group name="Appearance">
+        <entry name="transparentBackground" type="Bool">
+            <default>false</default>
+        </entry>
+        <entry name="backgroundOpacity" type="Int">
+            <default>35</default>
+        </entry>
+        <entry name="cornerRadius" type="Int">
+            <default>12</default>
+        </entry>
+        <entry name="useBlurredBackground" type="Bool">
+            <default>false</default>
+        </entry>
+        <entry name="blurDimOpacity" type="Int">
+            <default>55</default>
+        </entry>
+        <entry name="language" type="String">
+            <default>auto</default>
+        </entry>
+    </group>
+</kcfg>
