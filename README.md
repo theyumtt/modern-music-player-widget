@@ -18,7 +18,7 @@ Download from the [KDE Store](https://store.kde.org/p/2383103/) or search **Mini
 Or install the downloaded archive via terminal:
 
 ```bash
-kpackagetool6 -t Plasma/Applet --install minimal-music-player-v1.0.0.zip
+kpackagetool6 -t Plasma/Applet --install minimal-music-player-v1.1.0.zip
 ```
 
 ## Requirements
