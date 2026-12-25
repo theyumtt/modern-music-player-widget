@@ -3,7 +3,7 @@
     "KPlugin": {
         "Authors": [
             {
-                "Name": "theyumtt",
+                "Name": "Umut",
                 "Email": ""
             }
         ],
@@ -12,10 +12,10 @@
         "Description[tr]": "KDE Plasma 6 için özelleştirilebilir panel ve masaüstü görünümlü, sade ve minimal medya oynatıcı widget'ı",
         "Icon": "media-playback-start",
         "Id": "io.github.minimalmusicplayer",
-        "License": "GNU General Public License v3.0",
+        "License": "GPL-3.0-or-later",
         "Name": "Minimal Music Player",
         "Name[tr]": "Minimal Müzik Çalar",
-        "Version": "1.0.0",
+        "Version": "1.1.1",
         "Website": "https://github.com/theyumtt/modern-music-player-widget"
     },
     "X-Plasma-API-Minimum-Version": "6.0",
