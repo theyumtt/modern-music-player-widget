@@ -16,6 +16,9 @@ KCM.SimpleKCM {
     property int cfg_panelControlsMode
     property alias cfg_panelMaxWidth: maxWidthSpin.value
     property alias cfg_scrollLongText: scrollTextCheck.checked
+    property alias cfg_showShuffleRepeat: shuffleRepeatCheck.checked
+    property alias cfg_showVolumeSlider: volumeSliderCheck.checked
+    property alias cfg_enableLyrics: lyricsCheck.checked
     property int cfg_wheelAction
     property alias cfg_hideWhenIdle: hideWhenIdleCheck.checked
     property alias cfg_ignoredPlayers: ignoredPlayersField.text
@@ -75,6 +78,27 @@ KCM.SimpleKCM {
         QQC2.CheckBox {
             id: scrollTextCheck
             text: T.tr("scroll_long_text", configGeneral.lang)
+        }
+
+        // Section: Card Controls & Extras
+        Kirigami.Separator {
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: T.tr("sec_extra_controls", configGeneral.lang)
+        }
+
+        QQC2.CheckBox {
+            id: shuffleRepeatCheck
+            text: T.tr("show_shuffle_repeat", configGeneral.lang)
+        }
+
+        QQC2.CheckBox {
+            id: volumeSliderCheck
+            text: T.tr("show_volume_slider", configGeneral.lang)
+        }
+
+        QQC2.CheckBox {
+            id: lyricsCheck
+            text: T.tr("enable_lyrics", configGeneral.lang)
         }
 
         // Section: Interaction & Behavior

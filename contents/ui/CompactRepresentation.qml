@@ -24,6 +24,17 @@ Item {
     readonly property bool isTransparentMode: Plasmoid.configuration.transparentBackground
     readonly property real bgAlpha: Math.max(0.0, Math.min(1.0, Plasmoid.configuration.backgroundOpacity / 100.0))
     readonly property int cardRadius: Math.max(0, Plasmoid.configuration.cornerRadius)
+    readonly property bool showEq: Plasmoid.configuration.showEqualizer
+    readonly property color panelTextColor: mainRoot.customTextColorEnabled ? mainRoot.customTextColor : Kirigami.Theme.textColor
+    readonly property color panelAccentColor: (Plasmoid.configuration.adaptiveAccent && mainRoot.hasExtractedAccent)
+                                              ? mainRoot.extractedAccentColor
+                                              : Kirigami.Theme.highlightColor
+    readonly property color eqBarColor: {
+        var mode = Plasmoid.configuration.equalizerColorMode;
+        if (mode === 2) return Plasmoid.configuration.customEqualizerColor || "#3DAEE9";
+        if (mode === 1 && mainRoot.hasExtractedAccent) return mainRoot.extractedAccentColor;
+        return panelAccentColor;
+    }
 
     readonly property bool hasControlsSlot: !isVerticalPanel && controlsMode !== 3
     readonly property bool showControlsNow: {
@@ -227,6 +238,27 @@ Item {
                     source: mainRoot.playerIconName || "audio-x-generic"
                 }
             }
+
+            // Minimal equalizer overlay badge on album art when playing
+            Rectangle {
+                visible: compactRoot.showEq && mainRoot.isPlaying
+                anchors.right: parent.right
+                anchors.bottom: parent.bottom
+                anchors.margins: 2
+                width: 14
+                height: 12
+                radius: 3
+                color: Qt.rgba(0, 0, 0, 0.58)
+
+                EqualizerBars {
+                    anchors.centerIn: parent
+                    height: 8
+                    barWidth: 2
+                    barSpacing: 1
+                    playing: mainRoot.isPlaying
+                    barColor: compactRoot.eqBarColor
+                }
+            }
         }
 
         // Fixed-width centered Track Title & Artist
@@ -249,9 +281,10 @@ Item {
                     }
                     return mainRoot.trackTitle;
                 }
-                font.pointSize: compactRoot.isSlimPanel ? Kirigami.Theme.smallFont.pointSize : Kirigami.Theme.defaultFont.pointSize * 0.92
+                font.pointSize: (compactRoot.isSlimPanel ? Kirigami.Theme.smallFont.pointSize : Kirigami.Theme.defaultFont.pointSize * 0.92) * mainRoot.fontScale
                 font.weight: Font.Medium
-                color: Kirigami.Theme.textColor
+                color: compactRoot.panelTextColor
+                shadowEnabled: mainRoot.textShadowEnabled
                 scrollingEnabled: compactRoot.scrollText
             }
 
@@ -261,9 +294,10 @@ Item {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
                 text: mainRoot.trackArtist
-                font.pointSize: Kirigami.Theme.smallFont.pointSize * 0.92
-                color: Kirigami.Theme.textColor
+                font.pointSize: Kirigami.Theme.smallFont.pointSize * 0.92 * mainRoot.fontScale
+                color: compactRoot.panelTextColor
                 opacity: 0.72
+                shadowEnabled: mainRoot.textShadowEnabled
                 scrollingEnabled: compactRoot.scrollText
             }
         }

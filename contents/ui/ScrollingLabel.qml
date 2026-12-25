@@ -9,6 +9,7 @@ Item {
     property alias color: label.color
     property bool scrollingEnabled: false
     property int horizontalAlignment: Text.AlignLeft
+    property bool shadowEnabled: false
 
     readonly property bool needsScroll: scrollingEnabled && label.implicitWidth > width && width > 0
     readonly property real overflowDistance: Math.max(0, label.implicitWidth - width)
@@ -27,6 +28,8 @@ Item {
         elide: root.needsScroll ? Text.ElideNone : Text.ElideRight
         maximumLineCount: 1
         textFormat: Text.PlainText
+        style: root.shadowEnabled ? Text.Raised : Text.Normal
+        styleColor: Qt.rgba(0, 0, 0, 0.72)
     }
 
     SequentialAnimation {

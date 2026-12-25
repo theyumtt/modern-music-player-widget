@@ -16,8 +16,20 @@ var strings = {
         "play": "Play",
         "pause": "Pause",
         "next": "Next",
+        "shuffle": "Shuffle",
+        "repeat_none": "Repeat: Off",
+        "repeat_playlist": "Repeat: Playlist",
+        "repeat_track": "Repeat: Track",
+        "volume": "Volume",
         "open_player": "Open player window",
         "switch_player": "Switch player",
+
+        // Lyrics
+        "lyrics": "Lyrics",
+        "lyrics_loading": "Loading lyrics…",
+        "lyrics_not_found": "No lyrics found for this track",
+        "lyrics_error": "Could not fetch lyrics",
+        "lyrics_close": "Back to player",
 
         // General settings
         "sec_panel": "Panel View",
@@ -34,6 +46,11 @@ var strings = {
         "panel_max_width": "Maximum text width:",
         "scroll_long_text": "Scroll long track titles",
 
+        "sec_extra_controls": "Card Controls & Extras",
+        "show_shuffle_repeat": "Show Shuffle and Repeat buttons",
+        "show_volume_slider": "Show volume slider",
+        "enable_lyrics": "Show Lyrics button (via LRCLIB)",
+
         "sec_interaction": "Interaction & Behavior",
         "wheel_action": "Mouse wheel action:",
         "wheel_volume": "Adjust player volume",
@@ -47,7 +64,19 @@ var strings = {
         "ignored_players_hint": "Comma-separated player names to exclude (case-insensitive).",
 
         // Appearance settings
-        "sec_visual": "Card Style",
+        "sec_layout": "Layout & Size",
+        "card_layout": "Card layout:",
+        "layout_vertical": "Vertical (Centered)",
+        "layout_horizontal": "Horizontal (Compact)",
+        "card_scale": "Card scale:",
+        "show_equalizer": "Show playing animation (equalizer bars)",
+        "eq_color_mode": "Equalizer color:",
+        "eq_mode_theme": "Theme / Accent color",
+        "eq_mode_adaptive": "Adaptive (from album art)",
+        "eq_mode_custom": "Custom color",
+        "eq_color_label": "Custom color:",
+
+        "sec_visual": "Background & Colors",
         "transparent_bg": "Transparent background",
         "transparent_bg_hint": "Removes the default Plasma card frame (on desktop and panel popup) and lets you control background opacity.",
         "bg_opacity": "Background opacity:",
@@ -55,6 +84,14 @@ var strings = {
         "use_blurred_bg": "Blurred album art background",
         "use_blurred_bg_hint": "Uses the current track's album cover as a soft blurred background on the card.",
         "blur_dim_opacity": "Background dim level:",
+        "adaptive_accent": "Dynamic accent color from album art",
+        "adaptive_accent_hint": "Tints the progress bar and play button to match the current album cover.",
+
+        "sec_typography": "Typography",
+        "font_scale": "Text size:",
+        "custom_text_color": "Use custom text color",
+        "text_color_label": "Text color:",
+        "text_shadow": "Subtle text drop shadow (for transparent wallpapers)",
 
         "sec_language": "Language",
         "language_label": "Interface language:",
@@ -77,8 +114,20 @@ var strings = {
         "play": "Oynat",
         "pause": "Duraklat",
         "next": "Sonraki",
+        "shuffle": "Karıştır",
+        "repeat_none": "Tekrarla: Kapalı",
+        "repeat_playlist": "Tekrarla: Liste",
+        "repeat_track": "Tekrarla: Parça",
+        "volume": "Ses",
         "open_player": "Oynatıcı penceresini aç",
         "switch_player": "Oynatıcı değiştir",
+
+        // Lyrics
+        "lyrics": "Şarkı Sözleri",
+        "lyrics_loading": "Şarkı sözleri yükleniyor…",
+        "lyrics_not_found": "Bu parça için şarkı sözü bulunamadı",
+        "lyrics_error": "Şarkı sözleri alınamadı",
+        "lyrics_close": "Oynatıcıya dön",
 
         // General settings
         "sec_panel": "Panel Görünümü",
@@ -95,6 +144,11 @@ var strings = {
         "panel_max_width": "Maksimum metin genişliği:",
         "scroll_long_text": "Uzun şarkı adlarını kaydır",
 
+        "sec_extra_controls": "Kart Kontrolleri ve Ekstralar",
+        "show_shuffle_repeat": "Karıştır ve Tekrarla butonlarını göster",
+        "show_volume_slider": "Ses seviyesi çubuğunu göster",
+        "enable_lyrics": "Şarkı sözleri butonunu göster (LRCLIB)",
+
         "sec_interaction": "Etkileşim ve Davranış",
         "wheel_action": "Fare tekerleği:",
         "wheel_volume": "Oynatıcı sesini ayarla",
@@ -108,7 +162,19 @@ var strings = {
         "ignored_players_hint": "Hariç tutulacak oynatıcı adlarını virgülle ayırın (büyük/küçük harf duyarsız).",
 
         // Appearance settings
-        "sec_visual": "Kart Stili",
+        "sec_layout": "Düzen ve Boyut",
+        "card_layout": "Kart düzeni:",
+        "layout_vertical": "Dikey (Ortalanmış)",
+        "layout_horizontal": "Yatay (Kompakt)",
+        "card_scale": "Kart ölçeği:",
+        "show_equalizer": "Çalma animasyonunu göster (ekolayzer)",
+        "eq_color_mode": "Ekolayzer rengi:",
+        "eq_mode_theme": "Tema / Vurgu rengi",
+        "eq_mode_adaptive": "Adaptif (Albüm kapağına göre)",
+        "eq_mode_custom": "Özel renk",
+        "eq_color_label": "Özel renk:",
+
+        "sec_visual": "Arkaplan ve Renkler",
         "transparent_bg": "Saydam arkaplan",
         "transparent_bg_hint": "Varsayılan Plasma çerçevesini (masaüstü ve panel açılır kartında) kaldırır ve arkaplan opaklığını ayarlamanızı sağlar.",
         "bg_opacity": "Arkaplan opaklığı:",
@@ -116,6 +182,14 @@ var strings = {
         "use_blurred_bg": "Bulanık albüm kapağı arkaplanı",
         "use_blurred_bg_hint": "Kart üzerinde çalan parçanın albüm kapağını yumuşak bulanık arkaplan olarak kullanır.",
         "blur_dim_opacity": "Arkaplan karartma düzeyi:",
+        "adaptive_accent": "Albüm kapağından dinamik vurgu rengi",
+        "adaptive_accent_hint": "İlerleme çubuğunu ve oynat butonunu çalan şarkının kapağına göre renklendirir.",
+
+        "sec_typography": "Yazı Tipi ve Metin",
+        "font_scale": "Yazı boyutu:",
+        "custom_text_color": "Özel metin rengi kullan",
+        "text_color_label": "Metin rengi:",
+        "text_shadow": "Hafif metin gölgesi (saydam duvar kağıtları için)",
 
         "sec_language": "Dil",
         "language_label": "Arayüz dili:",
