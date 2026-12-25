@@ -36,6 +36,23 @@ PlasmoidItem {
     readonly property bool canRaise: hasPlayer && activePlayer.canRaise
     readonly property bool canControl: hasPlayer && activePlayer.canControl
 
+    readonly property int shuffleStatus: hasPlayer ? activePlayer.shuffle : Mpris.ShuffleStatus.Unknown
+    readonly property bool shuffleSupported: shuffleStatus !== Mpris.ShuffleStatus.Unknown
+    readonly property bool isShuffled: shuffleStatus === Mpris.ShuffleStatus.On
+
+    readonly property int loopStatus: hasPlayer ? activePlayer.loopStatus : Mpris.LoopStatus.Unknown
+    readonly property bool loopSupported: loopStatus !== Mpris.LoopStatus.Unknown
+
+    readonly property real playerVolume: hasPlayer && activePlayer.volume >= 0 ? Math.max(0, Math.min(1, activePlayer.volume)) : 1.0
+
+    readonly property real fontScale: Math.max(0.8, Math.min(1.4, Plasmoid.configuration.fontScale / 100.0))
+    readonly property bool textShadowEnabled: Plasmoid.configuration.textShadow
+    readonly property bool customTextColorEnabled: Plasmoid.configuration.customTextColorEnabled
+    readonly property color customTextColor: Plasmoid.configuration.customTextColor || "#FFFFFF"
+
+    property color extractedAccentColor: Kirigami.Theme.highlightColor
+    property bool hasExtractedAccent: false
+
     readonly property real trackLength: hasPlayer && activePlayer.length > 0 ? activePlayer.length : 0
     property real displayPosition: 0
     property bool userSeeking: false
@@ -250,6 +267,120 @@ PlasmoidItem {
     function raisePlayer() {
         if (activePlayer && canRaise) {
             activePlayer.Raise();
+        }
+    }
+
+    function toggleShuffle() {
+        if (activePlayer && shuffleSupported) {
+            activePlayer.shuffle = isShuffled ? Mpris.ShuffleStatus.Off : Mpris.ShuffleStatus.On;
+        }
+    }
+
+    function cycleLoopStatus() {
+        if (!activePlayer || !loopSupported) return;
+        if (loopStatus === Mpris.LoopStatus.None) {
+            activePlayer.loopStatus = Mpris.LoopStatus.Playlist;
+        } else if (loopStatus === Mpris.LoopStatus.Playlist) {
+            activePlayer.loopStatus = Mpris.LoopStatus.Track;
+        } else {
+            activePlayer.loopStatus = Mpris.LoopStatus.None;
+        }
+    }
+
+    function setPlayerVolume(vol) {
+        if (activePlayer) {
+            activePlayer.volume = Math.max(0.0, Math.min(1.0, vol));
+        }
+    }
+
+    // Extract dominant vibrant accent color from album art when Adaptive Accent or Adaptive Equalizer is enabled
+    readonly property bool needsAccentSampling: Plasmoid.configuration.adaptiveAccent
+                                                || Plasmoid.configuration.equalizerColorMode === 1
+    onNeedsAccentSamplingChanged: updateAccentSampler()
+    onArtUrlChanged: updateAccentSampler()
+    onActivePlayerChanged: Qt.callLater(updateAccentSampler)
+
+    function updateAccentSampler() {
+        if (!needsAccentSampling || !artUrl || artUrl.length === 0) {
+            hasExtractedAccent = false;
+            return;
+        }
+        if (accentSamplerCanvas.isImageLoaded(artUrl)) {
+            accentSamplerCanvas.extractColor(artUrl);
+        } else {
+            hasExtractedAccent = false;
+            accentSamplerCanvas.loadImage(artUrl);
+        }
+    }
+
+    Canvas {
+        id: accentSamplerCanvas
+        width: 24
+        height: 24
+        visible: false
+
+        function extractColor(targetUrl) {
+            if (!root.needsAccentSampling || !targetUrl || targetUrl !== root.artUrl) {
+                if (!root.needsAccentSampling || !root.artUrl) {
+                    root.hasExtractedAccent = false;
+                }
+                return;
+            }
+            var ctx = getContext("2d");
+            if (!ctx) return;
+            ctx.clearRect(0, 0, width, height);
+            ctx.drawImage(targetUrl, 0, 0, width, height);
+            var imgData;
+            try {
+                imgData = ctx.getImageData(0, 0, width, height).data;
+            } catch (e) {
+                root.hasExtractedAccent = false;
+                return;
+            }
+            var bestScore = -1;
+            var bestR = 0, bestG = 0, bestB = 0;
+            var sumR = 0, sumG = 0, sumB = 0, count = 0;
+
+            for (var i = 0; i < imgData.length; i += 16) {
+                var r = imgData[i] / 255.0;
+                var g = imgData[i + 1] / 255.0;
+                var b = imgData[i + 2] / 255.0;
+                var a = imgData[i + 3] / 255.0;
+                if (a < 0.5) continue;
+
+                var maxC = Math.max(r, g, b);
+                var minC = Math.min(r, g, b);
+                var l = (maxC + minC) / 2.0;
+                var d = maxC - minC;
+                var s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+
+                sumR += r; sumG += g; sumB += b; count++;
+
+                // Favor vivid, mid-lightness pixels
+                if (l > 0.18 && l < 0.85 && s > 0.22) {
+                    var score = s * (1.0 - Math.abs(l - 0.55));
+                    if (score > bestScore) {
+                        bestScore = score;
+                        bestR = r; bestG = g; bestB = b;
+                    }
+                }
+            }
+
+            if (bestScore > 0) {
+                // Gently lift dark accents so they stay readable
+                var col = Qt.rgba(bestR, bestG, bestB, 1.0);
+                root.extractedAccentColor = Qt.lighter(col, 1.15);
+                root.hasExtractedAccent = true;
+            } else if (count > 0) {
+                root.extractedAccentColor = Qt.lighter(Qt.rgba(sumR / count, sumG / count, sumB / count, 1.0), 1.25);
+                root.hasExtractedAccent = true;
+            } else {
+                root.hasExtractedAccent = false;
+            }
+        }
+
+        onImageLoaded: {
+            extractColor(root.artUrl);
         }
     }
 
